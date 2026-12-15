@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090711">
+    <meta name="description" content="EDITZONE7 - Discover video editing templates, effects, overlays and creative resources.">
+    <title>EDITZONE7 | Editing Resources Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="logo">EDIT<span>ZONE7</span></a>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#resources">Resources</a>
+            <a href="#categories">Categories</a>
+            <a href="#premium">Premium</a>
+        </nav>
+
+        <a href="#resources" class="nav-btn">Explore Now</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">THE CREATIVE EDITING WORLD</span>
+
+            <h1>
+                CREATE MORE.<br>
+                EDIT <span>BETTER.</span>
+            </h1>
+
+            <p>
+                Discover amazing video templates, effects,
+                transitions, overlays and creative resources
+                for your next masterpiece.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#resources" class="primary-btn">
+                    Explore Resources →
+                </a>
+                <a href="#categories" class="secondary-btn">
+                    Browse Categories
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>FREE</h3>
+                    <p>Resources</p>
+                </div>
+                <div>
+                    <h3>PREMIUM</h3>
+                    <p>Collections</p>
+                </div>
+                <div>
+                    <h3>7+</h3>
+                    <p>Resource Types</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <div class="visual-icon">✦</div>
+                <h2>YOUR NEXT</h2>
+                <h2 class="purple-text">MASTERPIECE</h2>
+                <p>STARTS HERE.</p>
+                <div class="visual-line"></div>
+                <span>EDITZONE7 CREATIVE HUB</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search templates, effects, overlays..."
+            >
+            <button id="searchBtn">Search</button>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+        <div class="section-heading">
+            <span class="tag">EXPLORE THE COLLECTION</span>
+            <h2>Browse <span>Categories</span></h2>
+            <p>Everything you need for creative editing.</p>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card" data-category="Templates">
+                <span>🎬</span>
+                <h3>Templates</h3>
+                <p>Ready-made edits</p>
+            </button>
+
+            <button class="category-card" data-category="Effects">
+                <span>✨</span>
+                <h3>Effects</h3>
+                <p>Creative effects</p>
+            </button>
+
+            <button class="category-card" data-category="Transitions">
+                <span>⚡</span>
+                <h3>Transitions</h3>
+                <p>Smooth transitions</p>
+            </button>
+
+            <button class="category-card" data-category="Overlays">
+                <span>🌌</span>
+                <h3>Overlays</h3>
+                <p>Visual overlays</p>
+            </button>
+
+            <button class="category-card" data-category="Presets">
+                <span>🎨</span>
+                <h3>Presets</h3>
+                <p>Colour grading</p>
+            </button>
+
+            <button class="category-card" data-category="Audio">
+                <span>🎧</span>
+                <h3>Audio</h3>
+                <p>Sounds and music</p>
+            </button>
+        </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="section resources-section" id="resources">
+        <div class="section-heading">
+            <span class="tag">HANDPICKED FOR EDITORS</span>
+            <h2>Explore <span>Resources</span></h2>
+            <p>Find the right resource for your next project.</p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Free">Free</button>
+            <button class="filter-btn" data-filter="Premium">Premium</button>
+        </div>
+
+        <div class="app-filters">
+            <label for="appFilter">Editing application:</label>
+            <select id="appFilter">
+                <option value="All">All applications</option>
+                <option value="CapCut">CapCut</option>
+                <option value="Alight Motion">Alight Motion</option>
+                <option value="VN">VN Editor</option>
+                <option value="Premiere Pro">Premiere Pro</option>
+                <option value="After Effects">After Effects</option>
+            </select>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid">
+            <!-- JavaScript adds resource cards here -->
+        </div>
+
+        <p class="empty-message" id="emptyMessage">
+            No resources found. Try another search.
+        </p>
+    </section>
+
+    <!-- PREMIUM BANNER -->
+    <section class="premium-section" id="premium">
+        <div>
+            <span class="tag">LEVEL UP YOUR EDITING</span>
+            <h2>GO BEYOND <span>ORDINARY.</span></h2>
+            <p>
+                Discover exclusive premium editing resources
+                and take your creative projects further.
+            </p>
+            <a href="#resources" class="primary-btn">
+                Explore Premium →
+            </a>
+        </div>
+
+        <div class="premium-icon">✦</div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#home" class="logo">EDIT<span>ZONE7</span></a>
+
+        <p>Your creativity. Your editing. Your world.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#resources">Resources</a>
+            <a href="#categories">Categories</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 EDITZONE7. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- RESOURCE PREVIEW MODAL -->
+    <div class="modal" id="resourceModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">×</button>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
