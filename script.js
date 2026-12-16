@@ -4,7 +4,7 @@
 // RESOURCE DATABASE
 // Add new resources to this list as your website grows.
 
-const resources = [
+let resources = [
     {
         id: 1,
         name: "Velocity Edit Template",
