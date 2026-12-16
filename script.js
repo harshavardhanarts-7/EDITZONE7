@@ -441,3 +441,126 @@ navMenu.querySelectorAll("a").forEach(link => {
 displayResources();
 
 console.log("EDITZONE7 website loaded successfully!");
+/**
+ * Download a resource.
+ * @param {number} id
+ */
+
+function downloadResource(id) {
+
+    const item = resources.find(resource => resource.id === id);
+
+    if (!item) return;
+
+    if (item.type === "Premium") {
+
+        alert("This is a Premium resource. Premium access is not yet activated.");
+
+        return;
+    }
+
+    if (!item.fileUrl) {
+
+        alert("This resource is currently a demo. Add your actual download file URL to the resource database.");
+
+        return;
+    }
+
+    window.open(item.fileUrl, "_blank");
+}
+
+// ==========================================
+// CLOSE PREVIEW
+// ==========================================
+
+const closeModal = document.getElementById("closeModal");
+
+if (closeModal && modal) {
+
+    closeModal.addEventListener("click", () => {
+
+        modal.classList.remove("show");
+
+    });
+}
+
+if (modal) {
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+
+            modal.classList.remove("show");
+        }
+    });
+}
+
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (menuToggle && navMenu) {
+
+    menuToggle.addEventListener("click", () => {
+
+        navMenu.classList.toggle("open");
+
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navMenu.classList.remove("open");
+
+        });
+    });
+}
+
+// ==========================================
+// INITIALIZE WEBSITE
+// =========================================
+
+
+const SUPABASE_URL = "241d70cd-bfc6-4114-ae88-b02ff6426bac";
+const SUPABASE_KEY = "sb_publishable_wB8gdULwd3FL0kTz0TcgUQ_EuWmiSNa";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// Load resources from Supabase
+async function loadResources() {
+    const { data, error } = await supabaseClient
+        .from("Resources")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("EDITZONE7 loading error:", error.message);
+        return;
+    }
+
+    resources = data.map(function (item = {}) {
+       return {
+        id: item.id,
+        name: item.title,
+        category: item.category,
+        app: "General",
+        type: item.is_premium ? "Premium" : "Free",
+        icon: "🎬",
+        description: item.description || "",
+        fileUrl: item.download_url || ""
+       };
+    });
+
+    displayResources();
+
+    console.log("EDITZONE7 resources loaded:", resources);
+}
+
+loadResources();
