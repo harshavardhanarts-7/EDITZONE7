@@ -524,3 +524,6 @@ if (menuToggle && navMenu) {
 // INITIALIZE WEBSITE
 // =========================================
 
+document.addEventListener("DOMContentLoaded", function () {
+    displayResources();
+});
