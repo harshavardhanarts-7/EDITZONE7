@@ -437,7 +437,9 @@ navMenu.querySelectorAll("a").forEach(link => {
 });
 
 // INITIALIZE WEBSITE
-
+document.addEventListener("DOMContentLoaded", function () {
+    displayResources();
+});
 displayResources();
 
 console.log("EDITZONE7 website loaded successfully!");
@@ -522,8 +524,4 @@ if (menuToggle && navMenu) {
 
 // ==========================================
 // INITIALIZE WEBSITE
-// =========================================
-
-document.addEventListener("DOMContentLoaded", function () {
-    displayResources();
-});
+// ==========================================
